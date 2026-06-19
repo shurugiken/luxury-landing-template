@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  html-sanity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: index.html exists and declares a doctype
+        run: |
+          test -f index.html
+          head -n 1 index.html | grep -qi '<!DOCTYPE html>'
+
+      - name: index.html parses as HTML
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+
+          class Check(HTMLParser):
+              def error(self, message):
+                  raise RuntimeError(message)
+
+          with open("index.html", "r", encoding="utf-8") as fh:
+              Check().feed(fh.read())
+
+          print("index.html parsed OK")
+          PY
