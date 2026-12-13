@@ -1,5 +1,7 @@
 # Luxury Landing Template
 
+## What it does
+
 A responsive, single-page booking/landing template with a dark + gold luxury aesthetic. It is designed for a small local business (the demo brand is a fictional barbershop) that just needs one striking page: a hero with a logo wordmark, a prominent "Book Now" call to action that links to an external booking provider, an embedded map, and social links.
 
 It is pure static HTML + CSS in a single file. No build step, no dependencies, no JavaScript. The only external resources are Google Fonts (Bodoni Moda for the serif wordmark, Jost for the sans body) and a Google Maps embed iframe.
@@ -42,6 +44,16 @@ The accent color is driven entirely by the `--gold*` CSS variables in the `:root
 
 A short comment block at the top of `<body>` repeats this customization list inline for convenience.
 
+## Current limitations
+
+- The Book Now button ships with a placeholder link.
+- The fonts and the map load from Google, so they need a connection.
+- Entrance animations play even when the visitor's device asks for reduced motion.
+
+## What's next
+
+- Turn off animations and smooth scrolling for visitors who ask for reduced motion.
+
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
